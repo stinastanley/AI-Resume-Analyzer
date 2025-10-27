@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI Resume Analyzer</h1>
+        <div id="message-box"></div>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label for="resumeFile" class="file-upload-label" id="fileLabel">
+                <span id="fileNameDisplay">Click here to upload your PDF resume</span>
+                <p style="margin-top: 5px; font-size: 0.9rem;">(Only PDF files are accepted)</p>
+            </label>
+            <input type="file" id="resumeFile" name="resume" accept="application/pdf" required>
+            <button type="submit" class="btn" id="analyzeButton" disabled>Analyze Resume</button>
+        </form>
+
+        <div id="results">
+            <div class="result-card">
+                <h2>Skill Coverage Score</h2>
+                <div class="score-display" id="coverageScore"></div>
+                <p style="text-align: center; color: #777;">(Against target skills defined in the backend server)</p>
+            </div>
+
+            <div class="result-card">
+                <h2>AI-Generated Summary</h2>
+                <p id="aiSummary" style="line-height: 1.6;"></p>
+            </div>
+
+            <div class="result-card">
+                <h2>Missing Keywords</h2>
+                <ul class="missing-list" id="missingKeywordsList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

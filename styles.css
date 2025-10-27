@@ -1,0 +1,158 @@
+/* Custom CSS for beautiful gradients and aesthetics */
+:root {
+    --primary-color: #4CAF50; /* Green */
+    --gradient-start: #6a11cb;
+    --gradient-end: #2575fc;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+.container {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    max-width: 800px;
+    width: 100%;
+}
+h1 {
+    color: var(--gradient-start);
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+/* Button Styling with Gradient */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 117, 252, 0.4);
+    text-transform: uppercase;
+}
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 117, 252, 0.6);
+}
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+/* File Input Styling */
+input[type="file"] {
+    display: none;
+}
+.file-upload-label {
+    display: block;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px dashed #ddd;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #777;
+    transition: border-color 0.3s;
+}
+.file-upload-label:hover {
+    border-color: var(--gradient-start);
+    color: var(--gradient-start);
+}
+/* Results Section */
+#results {
+    margin-top: 30px;
+    border-top: 2px solid #eee;
+    padding-top: 30px;
+    display: none; /* Initially hidden */
+}
+.result-card {
+    background-color: #f7f7f7;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-light);
+}
+.result-card h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #1e88e5; /* Blue for titles */
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.score-display {
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    background: -webkit-linear-gradient(45deg, #10b981, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+.missing-list {
+    list-style: none;
+    padding: 0;
+}
+.missing-list li {
+    background-color: #ffebee; /* Light red */
+    color: #c62828; /* Dark red */
+    padding: 8px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+    margin-right: 10px;
+}
+/* Loading/Message Box */
+#message-box {
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    display: none;
+}
+.loading {
+    background-color: #fff3e0; /* Light orange */
+    color: #ef6c00; /* Dark orange */
+}
+.error {
+    background-color: #fce4e4; /* Light red */
+    color: #c62828; /* Dark red */
+}
+.success {
+    background-color: #e8f5e9; /* Light green */
+    color: #388e3c; /* Dark green */
+}
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    .score-display {
+        font-size: 2.5rem;
+    }
+}
